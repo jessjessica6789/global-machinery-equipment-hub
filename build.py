@@ -259,3 +259,16 @@ def main():
     print(f"Done: {len(rows):,} guides, {len(cats)} categories, {len(urls):,} URLs, {len(maps)} sitemaps -> dist/")
 
 if __name__ == "__main__": main()
+
+# Google Search Console verification: apply to every generated HTML page.
+from pathlib import Path as _GSCPath
+_GSC_TAG = '<meta name="google-site-verification" content="bNEd929pKWnv3eiyLRpK56n4W0SSEIggL_geAzB2jk4" />'
+_GSC_COUNT = 0
+for _GSC_FILE in _GSCPath("dist").rglob("*.html"):
+    _GSC_HTML = _GSC_FILE.read_text(encoding="utf-8")
+    if "google-site-verification" not in _GSC_HTML:
+        if "</head>" in _GSC_HTML:
+            _GSC_HTML = _GSC_HTML.replace("</head>", _GSC_TAG + "</head>", 1)
+            _GSC_FILE.write_text(_GSC_HTML, encoding="utf-8")
+            _GSC_COUNT += 1
+print(f"Google verification added to {_GSC_COUNT} HTML pages")
