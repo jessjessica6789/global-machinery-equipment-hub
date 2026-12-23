@@ -272,3 +272,15 @@ for _GSC_FILE in _GSCPath("dist").rglob("*.html"):
             _GSC_FILE.write_text(_GSC_HTML, encoding="utf-8")
             _GSC_COUNT += 1
 print(f"Google verification added to {_GSC_COUNT} HTML pages")
+
+
+# GSC_POST_BUILD_INJECTION
+from pathlib import Path as _GPath
+_g_tag = '<meta name="google-site-verification" content="bNEd929pKWnv3eiyLRpK56n4W0SSEIggL_geAzB2jk4" />'
+_g_count = 0
+for _g_file in _GPath("dist").rglob("*.html"):
+    _g_html = _g_file.read_text(encoding="utf-8")
+    if "google-site-verification" not in _g_html and "</head>" in _g_html:
+        _g_file.write_text(_g_html.replace("</head>", _g_tag + "</head>", 1), encoding="utf-8")
+        _g_count += 1
+print("GSC tag injected into", _g_count, "HTML pages")
